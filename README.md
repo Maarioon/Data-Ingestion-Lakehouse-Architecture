@@ -1,4 +1,4 @@
-# lakehouse-pipeline-platform
+# Data-Ingestion-Lakehouse-Architecture
 
 A small, production-shaped data platform: an Airflow-orchestrated daily ELT that lands raw JSON, converts it to partitioned Parquet, builds analytics models with dbt on DuckDB, exposes pipeline metrics to Prometheus/Grafana, and ships through a CI pipeline with security gates (SAST, IaC scanning, image scanning, SBOM, signing).
 
