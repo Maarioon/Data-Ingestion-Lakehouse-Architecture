@@ -1,0 +1,21 @@
+version: 2
+
+models:
+  - name: stg_posts
+    description: One row per post, latest load wins.
+    columns:
+      - name: post_id
+        tests: [unique, not_null]
+      - name: user_id
+        tests: [not_null]
+      - name: body_length
+        tests:
+          - dbt_utils_free_non_negative
+
+  - name: fct_user_activity
+    description: Post volume per user.
+    columns:
+      - name: user_id
+        tests: [unique, not_null]
+      - name: post_count
+        tests: [not_null]

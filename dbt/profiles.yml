@@ -1,0 +1,7 @@
+lakehouse:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "{{ env_var('LAKE_DIR', '../lake') }}/analytics.duckdb"
+      threads: 4

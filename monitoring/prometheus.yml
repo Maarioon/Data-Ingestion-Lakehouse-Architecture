@@ -1,0 +1,10 @@
+global:
+  scrape_interval: 30s
+
+rule_files:
+  - alerts.yml
+
+scrape_configs:
+  - job_name: pipeline-textfile
+    static_configs:
+      - targets: ["node-exporter:9100"]

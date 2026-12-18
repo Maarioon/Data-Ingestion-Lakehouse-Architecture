@@ -1,0 +1,46 @@
+name: lakehouse
+
+x-airflow: &airflow
+  build: .
+  environment: &env
+    AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+    AIRFLOW__CORE__DAGS_FOLDER: /opt/airflow/project/airflow/dags
+    PROJECT_DIR: /opt/airflow/project
+    LAKE_DIR: /opt/airflow/project/lake
+    SLACK_WEBHOOK_URL: ${SLACK_WEBHOOK_URL:-}
+    SOURCE_URL: ${SOURCE_URL:-}
+  volumes:
+    - ./:/opt/airflow/project
+
+services:
+  airflow:
+    <<: *airflow
+    command: standalone
+    environment:
+      <<: *env
+      _AIRFLOW_ADMIN_PASSWORD: ${AIRFLOW_ADMIN_PASSWORD:?set AIRFLOW_ADMIN_PASSWORD in .env}
+    ports:
+      - "8080:8080"
+
+  node-exporter:
+    image: prom/node-exporter:v1.8.2
+    command:
+      - --collector.textfile.directory=/metrics
+    volumes:
+      - ./lake/metrics:/metrics:ro
+    ports:
+      - "9100:9100"
+
+  prometheus:
+    image: prom/prometheus:v2.54.1
+    volumes:
+      - ./monitoring:/etc/prometheus:ro
+    ports:
+      - "9090:9090"
+
+  grafana:
+    image: grafana/grafana-oss:11.2.0
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${GF_SECURITY_ADMIN_PASSWORD:?set GF_SECURITY_ADMIN_PASSWORD in .env}
+    ports:
+      - "3000:3000"

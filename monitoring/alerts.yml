@@ -1,0 +1,16 @@
+groups:
+  - name: lakehouse
+    rules:
+      - alert: LakehouseStale
+        expr: time() - lakehouse_last_success_timestamp{step="to_parquet"} > 26 * 3600
+        for: 10m
+        labels: { severity: page }
+        annotations:
+          summary: "No successful to_parquet run in 26h"
+
+      - alert: LakehouseRowDrop
+        expr: lakehouse_rows_processed{step="ingest"} < 0.5 * (lakehouse_rows_processed{step="ingest"} offset 1d)
+        for: 5m
+        labels: { severity: ticket }
+        annotations:
+          summary: "Ingested rows fell by more than 50% day over day"
