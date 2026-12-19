@@ -1,5 +1,7 @@
 # Data-Ingestion-Lakehouse-Architecture
 
+> **New here? Start with the [step-by-step guide](docs/STEP-BY-STEP.md).** It walks through prerequisites, setup, building each component, deploying, verifying, troubleshooting and adapting the project to your own.
+
 A small, production-shaped data platform: an Airflow-orchestrated daily ELT that lands raw JSON, converts it to partitioned Parquet, builds analytics models with dbt on DuckDB, exposes pipeline metrics to Prometheus/Grafana, and ships through a CI pipeline with security gates (SAST, IaC scanning, image scanning, SBOM, signing).
 
 ![Architecture](docs/architecture.svg)
